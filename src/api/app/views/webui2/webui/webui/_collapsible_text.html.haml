@@ -1,8 +1,8 @@
 - if text.present?
   .obs-collapsible-textbox
     - if text.length > threshold[:text_length] || text.lines.count > threshold[:line_count]
-      .obs-collapsible-text.obs-collapsed
-        = simple_format(text, class: 'm-0 p-0')
-      %a.obs-collapsible-link.obs-collapsed.text-center.d-block{ title: 'Show more' }
+      .obs-collapsible-text.obs-collapsed{ class: "line-count-#{threshold[:line_count]}" }
+        = simple_format(text)
+      %a.obs-collapsible-link.obs-collapsed.text-center.d-block.my-2{ title: 'Show more' }
     - else
-      = simple_format(text, class: 'm-0 p-0')
+      = simple_format(text)

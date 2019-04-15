@@ -47,16 +47,14 @@ RSpec.feature 'Bootstrap_Requests', type: :feature, js: true, vcr: true do
         end
       end
 
-      skip('The overview doesn\'t have the new collapse feature') do
-        it_behaves_like 'expandable element' do
-          let(:element) { 'pre#description-text' }
-        end
+      it_behaves_like 'expandable element' do
+        let(:element) { '#description-text' }
       end
     end
 
     describe 'request history entries' do
       it_behaves_like 'expandable element' do
-        let(:element) { '.media-body > .obs-collapsible-textbox' }
+        let(:element) { '.media-body .obs-collapsible-textbox' }
       end
     end
   end

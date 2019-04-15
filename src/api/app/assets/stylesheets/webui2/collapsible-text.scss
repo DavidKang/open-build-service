@@ -1,27 +1,30 @@
 .obs-collapsible-textbox {
   word-break: break-all;
-  white-space: pre-line;
   padding-right: 1em;
 
   .obs-collapsible-text {
-    &.obs-collapsed {
-      @include collapsedText($lineHeight: 1.2em, $lineCount: 3);
+    text-align: justify;
+
+    &.line-count-3 {
+      &.obs-collapsed {
+        @include collapsedText($lineHeight: 1.5em, $lineCount: 3);
+      }
     }
 
-    &.obs-uncollapsed {
-      @include uncollapsedText($lineHeight: 1.2em);
+    &.line-count-10 {
+      &.obs-collapsed {
+        @include collapsedText($lineHeight: 1.5em, $lineCount: 10);
+      }
     }
   }
 
   .obs-collapsible-link {
     @extend .fa;
-
-    &.obs-collapsed:after {
-      content: '\f078';
-    }
-
-    &.obs-uncollapsed:after {
-      content: '\f077';
-    }
+    &.obs-collapsed:after { content: '\f078'; }
+    &.obs-uncollapsed:after { content: '\f077'; }
   }
+}
+
+#description-text{
+  p { @extend .mb-4 }
 }

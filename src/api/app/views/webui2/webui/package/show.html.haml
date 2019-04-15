@@ -18,7 +18,8 @@
           - if @package.description.blank?
             %i No description set
           - else
-            = simple_format(@package.description)
+            = render partial: 'webui/webui/collapsible_text', locals: { text: @package.description,
+                                                                        threshold: { text_length: 1000, line_count: 10 } }
       .col-md-4
         = render partial: 'side_links', locals: { devel_package: devel_package,
                                                   failures: @failures,
