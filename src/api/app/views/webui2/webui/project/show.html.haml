@@ -18,7 +18,7 @@
             %i No description set
           - else
             = render partial: 'webui/webui/collapsible_text', locals: { text: @project.description,
-                                                                        threshold: { text_length: 1000, line_count: 10 } }
+                                                                        characters: 1000 }
       .col-md-4
         = render partial: 'side_links', locals: { open_maintenance_incidents: @open_maintenance_incidents,
                                                   project: @project,

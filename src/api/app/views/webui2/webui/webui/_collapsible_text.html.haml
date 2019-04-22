@@ -1,8 +1,11 @@
 - if text.present?
-  .obs-collapsible-textbox
-    - if text.length > threshold[:text_length] || text.lines.count > threshold[:line_count]
-      .obs-collapsible-text.obs-collapsed{ class: "line-count-#{threshold[:line_count]}" }
+  - if text.length > characters
+    .obs-collapsible-textbox
+      .resume-content
+        = simple_format(text.first(characters))
+      .full-content.d-none
         = simple_format(text)
-      %a.obs-collapsible-link.obs-collapsed.text-center.d-block.my-2{ title: 'Show more' }
-    - else
-      = simple_format(text)
+      = link_to 'javascript:void(0)', class: 'show-content full' do
+        %i.fa
+  - else
+    = simple_format(text)

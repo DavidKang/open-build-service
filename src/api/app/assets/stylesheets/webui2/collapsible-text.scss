@@ -2,29 +2,30 @@
   word-break: break-all;
   padding-right: 1em;
 
-  .obs-collapsible-text {
+  .resume-content, .full-content {
     text-align: justify;
-
-    &.line-count-3 {
-      &.obs-collapsed {
-        @include collapsedText($lineHeight: 1.5em, $lineCount: 3);
-      }
-    }
-
-    &.line-count-10 {
-      &.obs-collapsed {
-        @include collapsedText($lineHeight: 1.5em, $lineCount: 10);
-      }
-    }
   }
 
-  .obs-collapsible-link {
-    @extend .fa;
-    &.obs-collapsed:after { content: '\f078'; }
-    &.obs-uncollapsed:after { content: '\f077'; }
+  .show-content {
+    text-decoration: none;
+    @extend .float-right;
+    @extend .my-2;
+    @extend .small;
+
+    &.full {
+      &:before{ content: 'Read more '; }
+      i { @extend .fa-chevron-down; }
+    }
+    &.resume {
+      &:before{ content: 'Read less '; }
+      i { @extend .fa-chevron-up; }
+    }
   }
 }
 
 #description-text{
-  p { @extend .mb-4 }
+  p {
+    @extend .mb-4;
+    &:last-child { @extend .mb-0; }
+  }
 }
